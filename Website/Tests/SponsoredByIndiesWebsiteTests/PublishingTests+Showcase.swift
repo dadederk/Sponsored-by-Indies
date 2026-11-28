@@ -6,6 +6,39 @@ import Testing
 
 extension PublishingTests {
     @Test(arguments: [true, false])
+    func collectiveCreditsUseTheSharedProfileLayout(hasPortrait: Bool) async throws {
+        var catalog = CatalogFixture.showcase()
+        catalog.indies[0].name = "Small & <Team>"
+        catalog.indies[0].people = nil
+        catalog.indies[0].company = nil
+        catalog.indies[0].websiteURL = nil
+        catalog.indies[0].team = IndieTeam(
+            websiteURL: "https://example.org/about/#team", bio: "Designers & <developers> working together.",
+            portraitPath: hasPortrait ? "/portraits/dani-devesa.jpg" : nil,
+            socials: [SocialLink(label: "Social", url: "https://example.org/team-social")])
+        try catalog.validate()
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: root) }
+        var site = IndiesSite(catalog: catalog, preview: true,
+                              url: try #require(URL(string: SiteIdentity.sponsored.previewURL)))
+        try await site.generate(sourceDirectory: source, buildDirectory: root)
+        let showcase = try String(contentsOf: root.appending(path: "by-indies-preview/index.html"), encoding: .utf8)
+        #expect(showcase.contains("Meet the team"))
+        #expect(showcase.contains("Small &amp; &lt;Team&gt;"))
+        #expect(showcase.contains("Designers &amp; &lt;developers&gt; working together."))
+        #expect(showcase.contains("href=\"https://example.org/about/#team\""))
+        #expect(!showcase.contains("Meet the builder"))
+        #expect(showcase.contains("builder-initials") == !hasPortrait)
+        #expect(showcase.contains("builder-portrait") == hasPortrait)
+        #expect(showcase.contains("Website<span class=\"visually-hidden\"> for Small &amp; &lt;Team&gt;</span>"))
+        #expect(showcase.contains("href=\"https://example.org/team-social\""))
+        let bundle = try String(contentsOf: root.appending(path: "conferences/sample/2027/index.html"), encoding: .utf8)
+        #expect(bundle.contains("href=\"https://example.org/about/#team\""))
+        #expect(bundle.contains("Small &amp; &lt;Team&gt;"))
+        #expect(bundle.contains("Terms<span class=\"visually-hidden\"> for Tool &amp; &lt;Kit&gt;</span>"))
+    }
+
+    @Test(arguments: [true, false])
     func sponsoredSiteHostsANonIndexableShowcaseWithLocalNavigation(preview: Bool) async throws {
         let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         defer { try? FileManager.default.removeItem(at: root) }

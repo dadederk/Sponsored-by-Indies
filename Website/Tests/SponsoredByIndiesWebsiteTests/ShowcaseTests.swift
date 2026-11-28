@@ -88,7 +88,8 @@ struct ShowcaseTests {
         #expect(throws: CatalogError.self) { try catalog.validate() }
     }
 
-    @Test func loaderRejectsUnknownProjectsAndMissingLocalPortraits() throws {
+    @Test(arguments: [true, false])
+    func loaderRejectsUnknownProjectsAndMissingLocalPortraits(teamProfile: Bool) throws {
         let files = FileManager.default
         let website = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
         let root = files.temporaryDirectory.appending(path: UUID().uuidString)
@@ -96,6 +97,16 @@ struct ShowcaseTests {
         try files.createDirectory(at: root, withIntermediateDirectories: true)
         try files.copyItem(at: website.appending(path: "Data"), to: root.appending(path: "Data"))
         try files.copyItem(at: website.appending(path: "Assets"), to: root.appending(path: "Assets"))
+        let portrait = teamProfile ? "sample-team.jpg" : "dani-devesa.jpg"
+        if teamProfile {
+            try files.copyItem(at: root.appending(path: "Assets/portraits/dani-devesa.jpg"),
+                               to: root.appending(path: "Assets/portraits/" + portrait))
+            let url = root.appending(path: "Data/indies.json")
+            var indies = try #require(JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [[String: Any]])
+            indies[0]["people"] = nil
+            indies[0]["team"] = ["websiteURL": "https://example.org/team", "portraitPath": "/portraits/" + portrait]
+            try JSONSerialization.data(withJSONObject: indies).write(to: url)
+        }
         let original = try Catalog.load(from: website.appending(path: "Data"))
         #expect(try Catalog.load(from: root.appending(path: "Data")).showcaseProjects.count == original.showcaseProjects.count)
         let conference = root.appending(path: "Data/Conferences/arctic.json")
@@ -104,7 +115,7 @@ struct ShowcaseTests {
             .write(to: conference, atomically: true, encoding: .utf8)
         #expect(throws: CatalogError.self) { try Catalog.load(from: root.appending(path: "Data")) }
         try source.write(to: conference, atomically: true, encoding: .utf8)
-        try files.removeItem(at: root.appending(path: "Assets/portraits/dani-devesa.jpg"))
+        try files.removeItem(at: root.appending(path: "Assets/portraits/" + portrait))
         #expect(throws: CatalogError.self) { try Catalog.load(from: root.appending(path: "Data")) }
     }
 }

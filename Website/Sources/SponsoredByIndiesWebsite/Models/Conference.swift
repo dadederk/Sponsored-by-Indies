@@ -98,6 +98,18 @@ struct Indie: Decodable {
     var initials: String
     var people: [IndiePerson]? = nil
     var disclosure: String? = nil
+    var team: IndieTeam? = nil
+}
+
+struct IndieTeam: Decodable {
+    var websiteURL: String
+    var bio: String? = nil
+    var portraitPath: String? = nil
+    var socials: [SocialLink]? = nil
+
+    func profile(named name: String) -> IndiePerson {
+        IndiePerson(name: name, websiteURL: websiteURL, bio: bio, portraitPath: portraitPath, socials: socials)
+    }
 }
 
 struct IndiePerson: Decodable {

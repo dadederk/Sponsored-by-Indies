@@ -43,7 +43,7 @@
           "retrorapid-free",
           "passable-yearly",
           "coca-yearly",
-          "the-shed-lifetime",
+          "the-shed-yearly",
           "nunch-lifetime",
           "whio-lifetime",
           "nil-coalescing-books",
@@ -53,7 +53,6 @@
           "swiftui-architecture-ebook",
           "swiftdata-architecture-ebook",
           "structured-lifetime",
-          "tasks-yearly",
           "arctic-2027-iconswapper-free",
           "arctic-2027-app-icon-masterclass-free",
           "arctic-2027-app-icon-books-hardcover"
@@ -547,22 +546,7 @@
       "benefit": "50% off lifetime Pro",
       "terms": "One-time purchase.",
       "redemptionInstructions": "Not open yet. Instructions, eligibility and deadline will be shared through the conference.",
-      "publicationApproved": true,
-      "savingEstimate": {
-        "regularPriceUSD": 124.99,
-        "discountPercent": 50,
-        "plan": "The Shed Pro – Lifetime",
-        "period": "lifetime",
-        "discountedPeriods": 1,
-        "currency": "USD",
-        "storefront": "US",
-        "observedPricesUSD": [
-          124.99
-        ],
-        "review": "unambiguous",
-        "verifiedOn": "2026-11-15",
-        "sourceURL": "https://apps.apple.com/us/app/the-shed-stems-loop-tempo/id6825513490"
-      }
+      "publicationApproved": true
     },
     {
       "id": "the-shed-yearly",
@@ -645,7 +629,7 @@
       "redemptionInstructions": "Not open yet. Instructions, eligibility and deadline will be shared through the conference.",
       "publicationApproved": true,
       "savingEstimate": {
-        "regularPriceUSD": 89.99,
+        "regularPriceUSD": 49.99,
         "discountPercent": 50,
         "plan": "Lifetime Unlimited",
         "period": "lifetime",
@@ -653,10 +637,10 @@
         "currency": "USD",
         "storefront": "US",
         "observedPricesUSD": [
-          89.99
+          49.99
         ],
         "review": "unambiguous",
-        "verifiedOn": "2026-11-15",
+        "verifiedOn": "2026-11-28",
         "sourceURL": "https://apps.apple.com/us/app/whio-epub-pdf-reader/id6813818431"
       }
     },
@@ -669,7 +653,7 @@
       "redemptionInstructions": "Not open yet. Instructions, eligibility and deadline will be shared through the conference.",
       "publicationApproved": true,
       "savingEstimate": {
-        "regularPriceUSD": 39.99,
+        "regularPriceUSD": 24.99,
         "discountPercent": 50,
         "plan": "Whio Unlimited yearly",
         "period": "year",
@@ -677,10 +661,10 @@
         "currency": "USD",
         "storefront": "US",
         "observedPricesUSD": [
-          39.99
+          24.99
         ],
         "review": "unambiguous",
-        "verifiedOn": "2026-11-15",
+        "verifiedOn": "2026-11-28",
         "sourceURL": "https://nilcoalescing.com/apps/whio/press/",
         "sourceFormat": "manual"
       }
@@ -889,27 +873,9 @@
       "editionID": "arctic-2027",
       "projectID": "tasks",
       "benefit": "1 year of Tasks Plus free",
-      "terms": "Tasks Plus annual subscription.",
+      "terms": "Tasks Plus annual subscription. After the first year, the regular price at renewal applies.",
       "redemptionInstructions": "Not open yet. Instructions, eligibility and deadline will be shared through the conference.",
-      "publicationApproved": true,
-      "savingEstimate": {
-        "regularPriceUSD": 24.99,
-        "discountPercent": 100,
-        "confirmedOfferPriceUSD": 0,
-        "plan": "Annual",
-        "period": "year",
-        "discountedPeriods": 1,
-        "currency": "USD",
-        "storefront": "US",
-        "observedPricesUSD": [
-          24.99
-        ],
-        "review": "unambiguous",
-        "verifiedOn": "2026-11-24",
-        "sourceURL": "https://apps.apple.com/us/app/tasks-to-do-lists-reminders/id1502903102",
-        "sourceFormat": "appStore",
-        "sourceProductName": "Tasks: To Do Lists & Reminders"
-      }
+      "publicationApproved": true
     },
     {
       "id": "arctic-2027-iconswapper-free",

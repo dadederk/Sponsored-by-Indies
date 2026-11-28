@@ -127,7 +127,10 @@ extension Catalog {
             try nonempty([indie.id, indie.name, indie.initials], "indie \(indie.id)")
             if let disclosure = indie.disclosure { try nonempty([disclosure], "maker disclosure for \(indie.id)") }
             if let url = indie.websiteURL { try Self.validateURL(url) }
-            if let people = indie.people {
+            if indie.team != nil {
+                try require(indie.people == nil, "Choose a team credit or named maker profiles.")
+            }
+            if let people = indie.people ?? indie.team.map({ [$0.profile(named: indie.name)] }) {
                 try require(!people.isEmpty, "Named maker profiles cannot be empty.")
                 for person in people {
                     try nonempty([person.name], "maker profile for \(indie.id)")

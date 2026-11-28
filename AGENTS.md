@@ -31,6 +31,7 @@ Read [README.md](README.md) for project structure, local preview and verificatio
 - Align bundle maker credits within each row, independently of quote length or absence. Keep quotes above the credits and let single-column cards follow their natural content height.
 - Write two short third-person bio sentences about the person’s role or approach, using their website and supplied facts. Cut filler and redundant mentions of the featured product.
 - Keep full names in builder profiles; use `creditName` for short bundle credits. Link collaborators individually and match the order of names and conference roles.
+- Respect collective credits: use a team profile and team-page link when requested, rather than presenting the contact person as the sole builder. Teams share the individual profile layout, with an official profile image, short site-based bio and verified social links.
 - Keep builder profiles to five links at most, including Website. Choose the most relevant verified profiles rather than filling every social slot.
 - Try X portraits first, then the maker’s website or another verified profile. Store images locally, retain the social link, and use initials if needed. Never guess profile URLs.
 - Fit generated square app icons to their near-opaque tile bounds so Mac-icon shadows do not make them appear smaller. For non-square covers, trim only fully transparent outer canvas and preserve proportions and visible pixels. Retain source masters and portrait framing; avoid per-project CSS scale adjustments.

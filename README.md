@@ -60,6 +60,8 @@ Builder cards use the same profile across a person's projects. Write a short thi
 
 Keep each builder profile to five links at most, including Website. Choose the most relevant verified profiles from the agreed link order.
 
+For a shared effort that prefers a collective credit, use the indie's optional `team` profile with its `websiteURL`, optional short `bio`, local `portraitPath` and verified `socials`, instead of `people`. Teams use the same profile layout, image treatment and five-link limit as individuals. By Indies shows “Meet the team”; bundle credits link the team name directly to that page. Do not turn a contact person's profile into an implied sole-builder credit.
+
 The Sponsored homepage can show an editorial feature in a tinted strip after the community section. Set `pressMention` in `site.json` with the publication and issue in `label`, the article’s HTTPS `url`, and its `publishedOn` date as `YYYY-MM-DD`. Add an optional short `quote` with its `author` for an attributed extract. Omit `pressMention` when no mention should appear.
 
 Use an indie’s optional `disclosure` for a relevant relationship that applies to their projects. It appears beside their maker details in both bundle and showcase cards; keep it factual and specific.
@@ -84,7 +86,7 @@ This read-only command checks approved offers for current and upcoming editions,
 
 For an official price page without supported machine-readable offers, use `sourceFormat: "manual"` after reviewing the exact product and USD price. This keeps the same calculation and freshness checks; the live verifier explicitly requests manual review instead of reporting an automatic match.
 
-The separate “Review price evidence” workflow checks dates and live sources daily and on demand. Its summary distinguishes automatic matches, provisional selections, manual sources and failures. Temporary network failures are retried; changed prices still fail. Fresh manual evidence is reported without an automatic match, and stale evidence fails. No check updates content or review dates automatically.
+The separate “Review price evidence” workflow checks dates and live sources daily and on demand. Its summary distinguishes automatic matches, provisional selections, manual sources and failures. Temporary network failures are retried; changed prices still fail. Fresh manual evidence is reported without an automatic match, and stale evidence fails. No check updates content or review dates automatically. See the [short workflow guide](.github/workflows/price-review.md) for the process and failure handling.
 
 The repository maintainer reviews scheduled price-check failures, confirms ambiguous plans with the maker, and updates the evidence and check date together. Run this offline check for seven days of notice before evidence expires:
 

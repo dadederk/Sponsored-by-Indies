@@ -20,4 +20,5 @@ Website/test-results/
 *.md
 !/README.md
 !/AGENTS.md
+!/.github/workflows/price-review.md
 !/assets/brand/README.md

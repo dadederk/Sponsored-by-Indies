@@ -33,7 +33,10 @@ extension Components {
                 }
                 Section {
                     Text {
-                        if let people = indie.people {
+                        if let team = indie.team {
+                            Span { Link(escaped(indie.name), target: escaped(team.websiteURL)) }
+                                .fontWeight(.semibold)
+                        } else if let people = indie.people {
                             Span {
                                 InlineForEach(Array(people.enumerated())) { index, person in
                                     if index > 0 { Span(" &amp; ") }

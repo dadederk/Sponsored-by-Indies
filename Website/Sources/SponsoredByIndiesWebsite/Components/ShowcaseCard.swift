@@ -5,7 +5,8 @@ extension Components {
         _ project: Project, indie: Indie, editions: [Edition], catalog: Catalog,
         sponsoredRoot: String, showcasePath: String
     ) -> some HTML {
-        let people = indie.people ?? [IndiePerson(name: indie.name, websiteURL: indie.websiteURL, socials: indie.socials)]
+        let people = indie.people ?? [indie.team?.profile(named: indie.name)
+            ?? IndiePerson(name: indie.name, websiteURL: indie.websiteURL, socials: indie.socials)]
         return Tag("article") {
             Section {
                 HStack(alignment: .top, spacing: .small) {
@@ -17,7 +18,7 @@ extension Components {
             }
             Text(escaped(project.showcaseDescription)).margin(0)
             Section {
-                Text(people.count == 1 ? "Meet the builder" : "Meet the builders")
+                Text(indie.team != nil ? "Meet the team" : people.count == 1 ? "Meet the builder" : "Meet the builders")
                     .font(.title3)
                 for person in people { builderRow(person) }
                 makerDisclosure(indie)

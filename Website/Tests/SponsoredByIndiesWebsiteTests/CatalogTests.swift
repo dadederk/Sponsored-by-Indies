@@ -4,6 +4,25 @@ import Testing
 @testable import SponsoredByIndiesWebsite
 
 struct CatalogTests {
+    @Test(arguments: ["unsafe URL", "blank bio", "named people", "remote image", "too many links", "unsafe social"])
+    func teamProfilesRequireSafeLinksAndCollectiveCredits(problem: String) throws {
+        var catalog = CatalogFixture.make()
+        catalog.indies[0].people = nil
+        catalog.indies[0].team = IndieTeam(websiteURL: "https://example.org/team", bio: "A small creative team.")
+        try catalog.validate()
+        switch problem {
+        case "unsafe URL": catalog.indies[0].team?.websiteURL = "javascript:alert(1)"
+        case "blank bio": catalog.indies[0].team?.bio = " "
+        case "remote image": catalog.indies[0].team?.portraitPath = "https://example.org/team.jpg"
+        case "too many links": catalog.indies[0].team?.socials = (1...5).map {
+            SocialLink(label: "Profile \($0)", url: "https://example.org/\($0)")
+        }
+        case "unsafe social": catalog.indies[0].team?.socials = [SocialLink(label: "Social", url: "javascript:alert(1)")]
+        default: catalog.indies[0].people = [IndiePerson(name: "Contact", websiteURL: nil)]
+        }
+        #expect(throws: CatalogError.self) { try catalog.validate() }
+    }
+
     @Test(arguments: ["blank label", "unsafe URL", "invalid date"])
     func pressMentionRequiresALabelSafeLinkAndPublicationDate(problem: String) throws {
         var catalog = CatalogFixture.make()

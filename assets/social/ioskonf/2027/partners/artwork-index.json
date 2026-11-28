@@ -45,6 +45,16 @@
     },
     {
       "images" : {
+        "cross" : "ioskonf-2027-pocketshelf-cross.png"
+      },
+      "kind" : "projects",
+      "partnerID" : "pocketshelf",
+      "projectIDs" : [
+        "pocketshelf"
+      ]
+    },
+    {
+      "images" : {
         "cross" : "ioskonf-2027-practical-bundle-cross.png"
       },
       "kind" : "projects",

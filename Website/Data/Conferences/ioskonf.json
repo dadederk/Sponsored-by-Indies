@@ -48,7 +48,8 @@
           "ioskonf-2027-retrorapid-free",
           "ioskonf-2027-didget-yearly",
           "ioskonf-2027-practical-bundle",
-          "ioskonf-2027-maxine"
+          "ioskonf-2027-maxine",
+          "ioskonf-2027-pocketshelf-lifetime"
         ]
       },
       "bundleNote": "We’re working on expanding the bundle and its value."
@@ -87,6 +88,17 @@
       "quoteAttribution": {
         "name": "Donny Wals",
         "sourceURL": "https://www.ioskonf.mk/archive/2026"
+      },
+      "publicationApproved": true
+    },
+    {
+      "editionID": "ioskonf-2027",
+      "indieID": "pocketshelf-team",
+      "connection": "Klemens: Speaker iOSKonf 2025",
+      "quote": "so grateful to be part of such a lovely community 🫶",
+      "quoteAttribution": {
+        "name": "Klemens",
+        "sourceURL": "https://mastodon.social/@klemensstrasser/116611498442017974"
       },
       "publicationApproved": true
     }
@@ -284,6 +296,50 @@
         "sourceURL": "https://apps.apple.com/us/app/strength-tracker-maxine/id6615073254",
         "sourceFormat": "appStore",
         "sourceProductName": "Strength Tracker - Maxine"
+      }
+    },
+    {
+      "id": "ioskonf-2027-pocketshelf-lifetime",
+      "editionID": "ioskonf-2027",
+      "projectID": "pocketshelf",
+      "benefit": "50% off lifetime Premium",
+      "terms": "One-time purchase.",
+      "redemptionInstructions": "Not open yet. Instructions, eligibility and deadline will be shared through iOSKonf.",
+      "publicationApproved": true,
+      "savingEstimate": {
+        "regularPriceUSD": 49.99,
+        "discountPercent": 50,
+        "plan": "Lifetime",
+        "period": "lifetime",
+        "discountedPeriods": 1,
+        "currency": "USD",
+        "storefront": "US",
+        "observedPricesUSD": [49.99],
+        "review": "unambiguous",
+        "verifiedOn": "2026-11-28",
+        "sourceURL": "https://apps.apple.com/us/app/pocketshelf-tbr-book-tracker/id6745476834"
+      }
+    },
+    {
+      "id": "ioskonf-2027-pocketshelf-yearly",
+      "editionID": "ioskonf-2027",
+      "projectID": "pocketshelf",
+      "benefit": "1 year of Premium free",
+      "terms": "Yearly Premium subscription.",
+      "redemptionInstructions": "Not open yet. Instructions, eligibility and deadline will be shared through iOSKonf.",
+      "publicationApproved": true,
+      "savingEstimate": {
+        "regularPriceUSD": 19.99,
+        "discountPercent": 100,
+        "plan": "Yearly",
+        "period": "year",
+        "discountedPeriods": 1,
+        "currency": "USD",
+        "storefront": "US",
+        "observedPricesUSD": [19.99],
+        "review": "unambiguous",
+        "verifiedOn": "2026-11-28",
+        "sourceURL": "https://apps.apple.com/us/app/pocketshelf-tbr-book-tracker/id6745476834"
       }
     }
   ]
