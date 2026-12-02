@@ -55,7 +55,8 @@
           "structured-lifetime",
           "arctic-2027-iconswapper-free",
           "arctic-2027-app-icon-masterclass-free",
-          "arctic-2027-app-icon-books-hardcover"
+          "arctic-2027-app-icon-books-hardcover",
+          "arctic-2027-lake-yearly"
         ]
       },
       "bundleNote": "We’re working on expanding the bundle and its value.",
@@ -220,6 +221,13 @@
         "name": "Michael Flarup",
         "sourceURL": "https://www.flarup.email/p/the-comeback-of-small-conferences"
       },
+      "publicationApproved": true
+    },
+    {
+      "editionID": "arctic-2027",
+      "indieID": "karolina-samorek",
+      "connection": "Attendees ARCtic 2026 & 2027",
+      "quote": "ARCtic still cares about craftsmanship and the people behind the work. The community made it special, and our team came home more inspired than ever.",
       "publicationApproved": true
     }
   ],
@@ -568,7 +576,7 @@
           49.99
         ],
         "review": "unambiguous",
-        "verifiedOn": "2026-11-15",
+        "verifiedOn": "2026-12-02",
         "sourceURL": "https://apps.apple.com/us/app/the-shed-stems-loop-tempo/id6825513490"
       }
     },
@@ -981,6 +989,31 @@
         "sourceURL": "https://flarup.shop/?country=US&currency=USD",
         "sourceFormat": "manual",
         "sourceProductName": "The App Icon Books — two digital editions"
+      }
+    },
+    {
+      "id": "arctic-2027-lake-yearly",
+      "editionID": "arctic-2027",
+      "projectID": "lake",
+      "benefit": "50% off your first year",
+      "terms": "Annual subscription, for new and returning subscribers.",
+      "redemptionInstructions": "Not open yet. An offer code and direct redemption link will be shared through ARCtic; deadline to be announced.",
+      "publicationApproved": true,
+      "savingEstimate": {
+        "regularPriceUSD": 39.99,
+        "discountPercent": 50,
+        "plan": "Lake Coloring: Yearly Plan",
+        "period": "year",
+        "discountedPeriods": 1,
+        "currency": "USD",
+        "storefront": "US",
+        "observedPricesUSD": [
+          39.99,
+          59.99
+        ],
+        "review": "provisional",
+        "verifiedOn": "2026-11-26",
+        "sourceURL": "https://apps.apple.com/us/app/lake-coloring-book-for-adults/id1183717726"
       }
     }
   ]

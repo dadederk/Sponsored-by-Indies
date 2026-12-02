@@ -49,7 +49,9 @@
           "ioskonf-2027-didget-yearly",
           "ioskonf-2027-practical-bundle",
           "ioskonf-2027-maxine",
-          "ioskonf-2027-pocketshelf-lifetime"
+          "ioskonf-2027-pocketshelf-lifetime",
+          "ioskonf-2027-the-shed-yearly",
+          "ioskonf-2027-art-of-flora-puzzle-bundle"
         ]
       },
       "bundleNote": "We’re working on expanding the bundle and its value."
@@ -95,6 +97,28 @@
       "editionID": "ioskonf-2027",
       "indieID": "pocketshelf-team",
       "connection": "Klemens: Speaker iOSKonf 2025",
+      "quote": "so grateful to be part of such a lovely community 🫶",
+      "quoteAttribution": {
+        "name": "Klemens",
+        "sourceURL": "https://mastodon.social/@klemensstrasser/116611498442017974"
+      },
+      "publicationApproved": true
+    },
+    {
+      "editionID": "ioskonf-2027",
+      "indieID": "peter-kurzok",
+      "connection": "Attendee iOSKonf 2024, 2025 & 2026",
+      "quote": "Very much looking forward to meet the iOS dev community again!",
+      "quoteAttribution": {
+        "name": "Peter",
+        "sourceURL": "https://kind.social/@filmaniac/114500166594771750"
+      },
+      "publicationApproved": true
+    },
+    {
+      "editionID": "ioskonf-2027",
+      "indieID": "klemens-strasser",
+      "connection": "Speaker iOSKonf 2025",
       "quote": "so grateful to be part of such a lovely community 🫶",
       "quoteAttribution": {
         "name": "Klemens",
@@ -314,7 +338,9 @@
         "discountedPeriods": 1,
         "currency": "USD",
         "storefront": "US",
-        "observedPricesUSD": [49.99],
+        "observedPricesUSD": [
+          49.99
+        ],
         "review": "unambiguous",
         "verifiedOn": "2026-11-28",
         "sourceURL": "https://apps.apple.com/us/app/pocketshelf-tbr-book-tracker/id6745476834"
@@ -336,10 +362,69 @@
         "discountedPeriods": 1,
         "currency": "USD",
         "storefront": "US",
-        "observedPricesUSD": [19.99],
+        "observedPricesUSD": [
+          19.99
+        ],
         "review": "unambiguous",
         "verifiedOn": "2026-11-28",
         "sourceURL": "https://apps.apple.com/us/app/pocketshelf-tbr-book-tracker/id6745476834"
+      }
+    },
+    {
+      "id": "ioskonf-2027-the-shed-lifetime",
+      "editionID": "ioskonf-2027",
+      "projectID": "the-shed",
+      "benefit": "50% off lifetime Pro",
+      "terms": "One-time purchase.",
+      "redemptionInstructions": "Not open yet. Instructions, eligibility and deadline will be shared through iOSKonf.",
+      "publicationApproved": true
+    },
+    {
+      "id": "ioskonf-2027-the-shed-yearly",
+      "editionID": "ioskonf-2027",
+      "projectID": "the-shed",
+      "benefit": "1 year of Pro free",
+      "terms": "Yearly Pro subscription.",
+      "redemptionInstructions": "Not open yet. Instructions, eligibility and deadline will be shared through iOSKonf.",
+      "publicationApproved": true,
+      "savingEstimate": {
+        "regularPriceUSD": 49.99,
+        "discountPercent": 100,
+        "plan": "The Shed Pro – Yearly",
+        "period": "year",
+        "discountedPeriods": 1,
+        "currency": "USD",
+        "storefront": "US",
+        "observedPricesUSD": [
+          49.99
+        ],
+        "review": "unambiguous",
+        "verifiedOn": "2026-12-02",
+        "sourceURL": "https://apps.apple.com/us/app/the-shed-stems-loop-tempo/id6825513490"
+      }
+    },
+    {
+      "id": "ioskonf-2027-art-of-flora-puzzle-bundle",
+      "editionID": "ioskonf-2027",
+      "projectID": "art-of-flora",
+      "benefit": "50% off Volume 1",
+      "terms": "One-time purchase of Art of Flora Volume 1.",
+      "redemptionInstructions": "Not open yet. Instructions, eligibility and deadline will be shared through iOSKonf.",
+      "publicationApproved": true,
+      "savingEstimate": {
+        "regularPriceUSD": 9.99,
+        "discountPercent": 50,
+        "plan": "Bundle of 5 Sets: 100 Puzzles",
+        "period": "oneTime",
+        "discountedPeriods": 1,
+        "currency": "USD",
+        "storefront": "US",
+        "observedPricesUSD": [
+          9.99
+        ],
+        "review": "unambiguous",
+        "verifiedOn": "2026-11-28",
+        "sourceURL": "https://apps.apple.com/us/app/art-of-flora-cozy-jigsaw/id6743834964"
       }
     }
   ]

@@ -575,5 +575,56 @@
         ]
       }
     ]
+  },
+  {
+    "id": "karolina-samorek",
+    "name": "Lake",
+    "initials": "L",
+    "socials": [],
+    "team": {
+      "websiteURL": "https://www.lakecoloring.com/about/#our-team",
+      "bio": "Since 2016, the Lake team has connected independent illustrators with people who enjoy creative self-expression. They support artists worldwide and explore how technology and psychology can help people unwind through coloring.",
+      "portraitPath": "/portraits/lake-coloring-team.jpg",
+      "socials": [
+        {
+          "label": "Twitter",
+          "url": "https://x.com/lakecoloring"
+        },
+        {
+          "label": "Instagram",
+          "url": "https://www.instagram.com/lakecoloring/"
+        }
+      ]
+    }
+  },
+  {
+    "id": "klemens-strasser",
+    "name": "Klemens Strasser",
+    "company": "strasser.app",
+    "websiteURL": "https://strasser.app/",
+    "initials": "KS",
+    "socials": [],
+    "people": [
+      {
+        "name": "Klemens Strasser",
+        "websiteURL": "https://strasser.app/",
+        "bio": "Independent app and game developer, and an Apple Design Award winner. Creator of Art of Fauna, Study Snacks and Letter Rooms.",
+        "portraitPath": "/portraits/klemens-strasser.jpg",
+        "socials": [
+          {
+            "label": "Mastodon",
+            "url": "https://mastodon.social/@klemensstrasser"
+          },
+          {
+            "label": "Bluesky",
+            "url": "https://bsky.app/profile/strasser.bsky.social"
+          },
+          {
+            "label": "Twitter",
+            "url": "https://twitter.com/klemensstrasser"
+          }
+        ]
+      }
+    ]
   }
 ]

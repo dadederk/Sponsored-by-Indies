@@ -116,6 +116,16 @@
     },
     {
       "images" : {
+        "cross" : "arctic-2027-lake-cross.png"
+      },
+      "kind" : "projects",
+      "partnerID" : "lake",
+      "projectIDs" : [
+        "lake"
+      ]
+    },
+    {
+      "images" : {
         "cross" : "arctic-2027-lookup-cross.png"
       },
       "kind" : "projects",

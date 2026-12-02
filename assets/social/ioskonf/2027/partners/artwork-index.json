@@ -15,6 +15,16 @@
     },
     {
       "images" : {
+        "cross" : "ioskonf-2027-art-of-flora-cross.png"
+      },
+      "kind" : "projects",
+      "partnerID" : "art-of-flora",
+      "projectIDs" : [
+        "art-of-flora"
+      ]
+    },
+    {
+      "images" : {
         "cross" : "ioskonf-2027-developing-inclusive-mobile-apps-cross.png"
       },
       "kind" : "projects",
@@ -81,6 +91,16 @@
       "partnerID" : "retrorapid",
       "projectIDs" : [
         "retrorapid"
+      ]
+    },
+    {
+      "images" : {
+        "cross" : "ioskonf-2027-the-shed-cross.png"
+      },
+      "kind" : "projects",
+      "partnerID" : "the-shed",
+      "projectIDs" : [
+        "the-shed"
       ]
     },
     {

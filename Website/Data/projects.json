@@ -259,5 +259,23 @@
     "iconPath": "/app-icons/maxine.png",
     "description": "Track strength workouts, log sets and reps, and follow your progress on iPhone and Apple Watch. Set exercise goals, use rest timers and see estimated one-rep maxes and personal bests.",
     "showcaseDescription": "Track strength workouts, log sets and reps, and follow your progress on iPhone and Apple Watch. Set exercise goals, use rest timers and see estimated one-rep maxes and personal bests."
+  },
+  {
+    "id": "lake",
+    "indieID": "karolina-samorek",
+    "name": "Lake Coloring",
+    "websiteURL": "https://www.lakecoloring.com/",
+    "iconPath": "/app-icons/lake.png",
+    "description": "Take a creative break with coloring books by independent illustrators. Explore brushes and palettes, color along with artist references, or import your own drawings on iPhone and iPad.",
+    "showcaseDescription": "Take a creative break with coloring books by independent illustrators. Explore brushes and palettes, color along with artist references, or import your own drawings on iPhone and iPad."
+  },
+  {
+    "id": "art-of-flora",
+    "indieID": "klemens-strasser",
+    "name": "Art of Flora",
+    "websiteURL": "https://theartof.app/flora/",
+    "iconPath": "/app-icons/art-of-flora.png",
+    "description": "Unwind with vintage botanical art, piecing together illustrations or rebuilding texts about the plants they show. Explore picture and word puzzles with VoiceOver, simplified text and adjustable color schemes.",
+    "showcaseDescription": "Unwind with vintage botanical art, piecing together illustrations or rebuilding texts about the plants they show. Explore picture and word puzzles with VoiceOver, simplified text and adjustable color schemes."
   }
 ]
