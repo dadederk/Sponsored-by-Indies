@@ -11,7 +11,7 @@ struct IndieContribution {
             Tag("section") {
                 Components.title("A little of", emphasis: "what you make.")
                 Text("Share an app, game, book, course, tool… with a conference community you care about.").class("lead")
-                Text("Solo makers and small independent teams are welcome. Contribute to an iOS, Swift or Apple developer conference you’re connected to (as a past or current speaker, organiser, first-time or returning attendee, or local developer…).")
+                Text("Solo makers and small independent teams are welcome. Contribute to an iOS, Swift or Apple developer conference you’re connected to (as a past or current speaker, organiser, volunteer, first-time or returning attendee, or local developer…).")
                 if let contact = catalog.contactURL {
                     Components.button("Express indie interest", href: interestURL(contact))
                     if contact.hasPrefix("mailto:") {
@@ -84,7 +84,7 @@ struct IndieContribution {
                 Tag("details") {
                     Tag("summary") { "Your connection and quote (optional)" }
                     FormFields.multiline("Your connection to this conference (optional)", id: "connection", limit: 700, helpID: "connection-help", placeholder: "I ran a workshop at the first edition.")
-                    Text("For example: a past or current speaker, organiser, first-time or returning attendee, or local developer. Include any relevant years.").id("connection-help").class("field-help")
+                    Text("For example: a past or current speaker, organiser, volunteer, first-time or returning attendee, or local developer. Include any relevant years.").id("connection-help").class("field-help")
                     FormFields.multiline("A quote about what the conference means to you (optional)", id: "conference-quote", limit: 800, placeholder: "The quality took us by surprise for a first edition. Many of us came back the next year!")
                 }
             }

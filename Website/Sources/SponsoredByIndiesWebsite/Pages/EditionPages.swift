@@ -58,7 +58,7 @@ extension Pages {
                             }
                         }
                         .id(contribution.product.bundleAnchor).attribute("data-offer-sharing", "true")
-                    }.columns(2).class("g-3", "product-grid")
+                    }.columns(2).class("g-3", "product-grid", "row-cols-xxl-3")
                     Script(file: "/offer-terms.mjs").attribute("type", "module")
                     Script(file: "/offer-sharing.mjs?v=\(DesignTokens.version)").attribute("type", "module")
                 }

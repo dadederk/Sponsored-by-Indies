@@ -357,18 +357,24 @@ test('bundle maker credits align across rows with different quotes', async ({ pa
   const cards = page.locator('.product-grid .product-card');
   const count = await cards.count();
   expect(count).toBeGreaterThan(1);
-  for (const scale of ['100%', '200%']) {
-    await page.addStyleTag({content:`html { font-size: ${scale} !important; }`});
-    for (let index=0; index+1<count; index+=2) {
-      const left = cards.nth(index);
-      const right = cards.nth(index+1);
-      // Optional maker disclosures follow the credit line in their own paragraph.
-      const a = await left.locator('.product-card-footer > p').first().boundingBox();
-      const b = await right.locator('.product-card-footer > p').first().boundingBox();
-      expect(Math.abs(a.y-b.y), `maker credits in row ${index/2+1} at ${scale}`).toBeLessThan(1);
-      const leftBox = await left.boundingBox();
-      const rightBox = await right.boundingBox();
-      expect(Math.abs(leftBox.height-rightBox.height)).toBeLessThan(1);
+  for (const [width, standardColumns] of [[1280, 2], [1440, 3]]) {
+    await page.setViewportSize({width, height:900});
+    for (const scale of ['100%', '200%']) {
+      const columns = scale === '200%' ? 1 : standardColumns;
+      await page.addStyleTag({content:`html { font-size: ${scale} !important; }`});
+      for (let index=0; index<count; index+=columns) {
+        const first = cards.nth(index);
+        const firstCredit = await first.locator('.product-card-footer > p').first().boundingBox();
+        const firstBox = await first.boundingBox();
+        for (let offset=1; offset<columns && index+offset<count; offset++) {
+          const other = cards.nth(index+offset);
+          const credit = await other.locator('.product-card-footer > p').first().boundingBox();
+          const box = await other.boundingBox();
+          expect(Math.abs(firstCredit.y-credit.y), `maker credits in row ${index/columns+1} at ${width}px/${scale}`).toBeLessThan(1);
+          expect(Math.abs(firstBox.height-box.height)).toBeLessThan(1);
+        }
+      }
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     }
   }
   await page.setViewportSize({width:320, height:800});
@@ -384,6 +390,26 @@ test('bundle maker credits align across rows with different quotes', async ({ pa
   }
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
+
+for (const [path, selector] of [[bundlePath, '.product-grid .product-card'], ['/by-indies-preview/', '.showcase-grid .showcase-card']]) {
+  test(`product cards adapt to available space: ${path}`, async ({ page }) => {
+    await page.goto(path);
+    const cards = page.locator(selector);
+    expect(await cards.count()).toBeGreaterThan(3);
+    for (const [width, columns] of [[320, 1], [390, 1], [1024, 2], [1280, 2], [1440, 3], [1920, 3]]) {
+      await page.setViewportSize({width, height:900});
+      const first = await cards.first().boundingBox();
+      for (let index=1; index<columns; index++) {
+        const box = await cards.nth(index).boundingBox();
+        expect(Math.abs(box.y-first.y), `${columns} cards across at ${width}px`).toBeLessThan(1);
+        expect(box.x).toBeGreaterThan(first.x);
+      }
+      const nextRow = await cards.nth(columns).boundingBox();
+      expect(nextRow.y).toBeGreaterThanOrEqual(first.y+first.height);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    }
+  });
+}
 
 test('the wordmark remains visible when text is enlarged', async ({ page }) => {
   await page.goto('/');

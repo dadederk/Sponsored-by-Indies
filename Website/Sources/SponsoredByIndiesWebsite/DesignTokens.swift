@@ -82,6 +82,7 @@ enum DesignTokens {
       --hero-content-gap: var(--space-6);
       --card-inset: min(var(--space-10), 5vw);
       --card-detail-inset: var(--space-3);
+      --product-card-min-width: 24rem;
       --conference-inset: var(--space-10);
       --conference-inset-small: var(--space-6);
       --community-inset: calc(var(--section-space) * 1.5);

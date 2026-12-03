@@ -31,7 +31,7 @@ extension Pages {
                                 editions: catalog.contributingEditions(for: project), catalog: catalog,
                                 sponsoredRoot: sponsoredRoot, showcasePath: showcasePath)
                         }
-                    }.columns(2).class("g-3", "showcase-grid")
+                    }.columns(2).class("g-3", "showcase-grid", "row-cols-xxl-3")
                     Script(file: "/offer-sharing.mjs?v=\(DesignTokens.version)").attribute("type", "module")
                 }
             }.class("container", "section-space").aria(.labelledBy, "projects-title")

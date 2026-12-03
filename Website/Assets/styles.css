@@ -214,13 +214,13 @@ input.form-control:focus-visible,textarea.form-control:focus-visible,select.form
 
 /* Ignite supplies grid markup; native subgrid aligns section starts across each row. */
 @supports (grid-template-rows: subgrid) {
-  .product-grid,.showcase-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); margin: 0; }
+  /* A readable minimum fits three cards on wide screens and fewer with enlarged text. */
+  .product-grid,.showcase-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--product-card-min-width)), 1fr)); gap: var(--space-4); margin: 0; }
   .showcase-grid { row-gap: var(--space-6); }
   .product-grid > .col,.showcase-grid > .col { display: grid; grid-template-rows: subgrid; grid-row: span 4; width: auto; min-width: 0; padding: 0; margin: 0; }
   .product-card,.showcase-card { display: grid; grid-template-rows: subgrid; grid-row: span 4; }
   .showcase-contributions { margin-top: 0; align-self: stretch; }
   @media (min-width: 768px) {
-    .product-grid,.showcase-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     /* Quotes share a row above the credits, including cards without a quote. */
     .product-grid > .col,.product-card { grid-row: span 5; }
     .product-card-maker { display: grid; grid-template-rows: subgrid; grid-row: span 2; row-gap: var(--space-2); }

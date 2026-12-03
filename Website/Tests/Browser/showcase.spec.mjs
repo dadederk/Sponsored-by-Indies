@@ -15,20 +15,31 @@ for (const path of [showcase, '/by-indies-preview/']) {
     const cards = page.locator('.showcase-card');
     const count = await cards.count();
     expect(count).toBeGreaterThan(1);
-    for (const scale of ['100%', '200%']) {
-      await page.addStyleTag({content:`html { font-size: ${scale} !important; }`});
-      for (let index=0; index+1<count; index+=2) {
-        const left = cards.nth(index);
-        const right = cards.nth(index+1);
-        const leftBox = await left.boundingBox();
-        const rightBox = await right.boundingBox();
-        expect(rightBox.x).toBeGreaterThanOrEqual(leftBox.x + leftBox.width);
-        expect(Math.abs(leftBox.height-rightBox.height)).toBeLessThan(1);
-        for (const section of ['.product-card-header', ':scope > p', '.showcase-builders', '.showcase-contributions']) {
-          const a = await left.locator(section).boundingBox();
-          const b = await right.locator(section).boundingBox();
-          expect(Math.abs(a.y-b.y), `${section} at ${scale}`).toBeLessThan(1);
+    for (const [width, standardColumns] of [[1280, 2], [1440, 3]]) {
+      await page.setViewportSize({width, height:900});
+      for (const scale of ['100%', '200%']) {
+        await page.addStyleTag({content:`html { font-size: ${scale} !important; }`});
+        const columns = scale === '200%' ? 1 : standardColumns;
+        for (let index=0; index<count; index+=columns) {
+          const first = cards.nth(index);
+          const firstBox = await first.boundingBox();
+          for (let offset=1; offset<columns && index+offset<count; offset++) {
+            const other = cards.nth(index+offset);
+            const box = await other.boundingBox();
+            expect(box.x).toBeGreaterThanOrEqual(firstBox.x + firstBox.width);
+            expect(Math.abs(firstBox.height-box.height)).toBeLessThan(1);
+            for (const section of ['.product-card-header', ':scope > p', '.showcase-builders', '.showcase-contributions']) {
+              const a = await first.locator(section).boundingBox();
+              const b = await other.locator(section).boundingBox();
+              expect(Math.abs(a.y-b.y), `${section} at ${width}px/${scale}`).toBeLessThan(1);
+            }
+          }
+          if (index+columns<count) {
+            const nextRow = await cards.nth(index+columns).boundingBox();
+            expect(nextRow.y).toBeGreaterThanOrEqual(firstBox.y+firstBox.height);
+          }
         }
+        expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
       }
     }
     await page.setViewportSize({width:320, height:800});
