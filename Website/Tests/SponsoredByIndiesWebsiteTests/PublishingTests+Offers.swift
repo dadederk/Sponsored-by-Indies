@@ -73,12 +73,34 @@ extension PublishingTests {
         let fallback = try #require(text.firstMatch(of: /<details[\s\S]*?<\/details>/))
         let dialog = text.components(separatedBy: String(fallback.output))[0]
         for terms in [dialog, String(fallback.output)] {
+            #expect(terms.contains("Estimated US App Store price:"))
+            #expect(terms.components(separatedBy: "Local prices may vary.").count == 2)
             #expect(terms.contains("US$48.99 for the first year"))
             #expect(terms.contains("Save US$21.00 (30%)."))
             #expect(!terms.contains("US$49.00"))
         }
         #expect(html.contains("up to US$21"))
         #expect(html.contains("US$69.99 − US$48.99 maker-confirmed offer price = US$21.00"))
+    }
+
+    @Test func unpricedOffersKeepTheGeneralLocalPriceNoteWithoutInventingEstimates() async throws {
+        var catalog = CatalogFixture.make()
+        catalog.offers[0].savingEstimate = nil
+        try catalog.validate()
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: root) }
+        var site = IndiesSite(catalog: catalog, preview: true, url: try #require(URL(string: "https://example.org")))
+        try await site.generate(sourceDirectory: source, buildDirectory: root)
+        let html = try String(contentsOf: root.appending(path: "conferences/sample/2027/index.html"), encoding: .utf8)
+        let card = try #require(html.firstMatch(of: /<article\b[^>]*class="panel product-card"[^>]*>[\s\S]*?<\/article>/))
+        let text = String(card.output)
+        let fallback = try #require(text.firstMatch(of: /<details[\s\S]*?<\/details>/))
+        let dialog = text.components(separatedBy: String(fallback.output))[0]
+        for terms in [dialog, String(fallback.output)] {
+            #expect(terms.components(separatedBy: "Local prices may vary.").count == 2)
+            #expect(!terms.contains("Estimated US"))
+            #expect(!terms.contains("Regular US price:"))
+        }
     }
 
     @Test func offerPermalinksStayWithTheirEditionAndGroupAlternativeOffers() async throws {
@@ -157,6 +179,7 @@ extension PublishingTests {
         var alternative = catalog.offers[0]
         alternative.id = "tool-yearly"
         alternative.benefit = "Free year"
+        alternative.savingEstimate?.sourceFormat = .manual
         if !shared { alternative.redemptionInstructions = "Claim the yearly licence." }
         catalog.offers.append(alternative)
         try catalog.validate()
@@ -174,7 +197,12 @@ extension PublishingTests {
         let options = try #require(dialog.firstMatch(of: /<ul[^>]*aria-label="Offer options"[^>]*>[\s\S]*?<\/ul>/))
         let items = String(options.output).matches(of: /<li[^>]*>[\s\S]*?<\/li>/).map { String($0.output) }
         #expect(items.count == 2)
-        #expect(items.allSatisfy { $0.contains("Estimated price:") && $0.contains("Regular US price:") && $0.contains("Save US$10.00 (100%).") })
+        #expect(items.allSatisfy { $0.contains("Regular US price:") && $0.contains("Save US$10.00 (100%).") })
+        #expect(items[0].contains("Estimated US App Store price:"))
+        #expect(items[1].contains("Estimated US price:"))
+        #expect(!items[1].contains("Estimated US App Store price:"))
+        #expect(dialog.components(separatedBy: "Local prices may vary.").count == 2)
+        #expect(String(fallback.output).components(separatedBy: "Local prices may vary.").count == 2)
         #expect(dialog.components(separatedBy: instructions).count == 2)
         #expect(String(fallback.output).components(separatedBy: instructions).count == 2)
         if !shared {

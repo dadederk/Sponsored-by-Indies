@@ -56,7 +56,8 @@
           "arctic-2027-iconswapper-free",
           "arctic-2027-app-icon-masterclass-free",
           "arctic-2027-app-icon-books-hardcover",
-          "arctic-2027-lake-yearly"
+          "arctic-2027-lake-yearly",
+          "arctic-2027-laundry-lens-lifetime"
         ]
       },
       "bundleNote": "We’re working on expanding the bundle and its value.",
@@ -228,6 +229,12 @@
       "indieID": "karolina-samorek",
       "connection": "Attendees ARCtic 2026 & 2027",
       "quote": "ARCtic still cares about craftsmanship and the people behind the work. The community made it special, and our team came home more inspired than ever.",
+      "publicationApproved": true
+    },
+    {
+      "editionID": "arctic-2027",
+      "indieID": "alan-pegoli",
+      "connection": "Attendee ARCtic 2027",
       "publicationApproved": true
     }
   ],
@@ -1015,6 +1022,30 @@
         "verifiedOn": "2026-11-26",
         "sourceURL": "https://apps.apple.com/us/app/lake-coloring-book-for-adults/id1183717726"
       }
+    },
+    {
+      "id": "arctic-2027-laundry-lens-lifetime",
+      "benefit": "50% off Plus Lifetime",
+      "terms": "One-time purchase.",
+      "redemptionInstructions": "Not open yet. Instructions and eligibility will be shared through ARCtic. Redeem by 28 February 2027.",
+      "savingEstimate": {
+        "regularPriceUSD": 24.99,
+        "discountPercent": 50,
+        "plan": "Plus Lifetime",
+        "period": "lifetime",
+        "discountedPeriods": 1,
+        "currency": "USD",
+        "storefront": "US",
+        "observedPricesUSD": [
+          24.99
+        ],
+        "review": "unambiguous",
+        "verifiedOn": "2026-12-02",
+        "sourceURL": "https://apps.apple.com/us/app/laundry-lens/id1513767864"
+      },
+      "editionID": "arctic-2027",
+      "projectID": "laundry-lens",
+      "publicationApproved": true
     }
   ]
 }

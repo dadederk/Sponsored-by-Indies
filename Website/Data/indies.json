@@ -626,5 +626,31 @@
         ]
       }
     ]
+  },
+  {
+    "id": "alan-pegoli",
+    "name": "Alan Pegoli",
+    "initials": "AP",
+    "company": null,
+    "websiteURL": "https://laundrylens.app/",
+    "socials": [],
+    "people": [
+      {
+        "name": "Alan Pegoli",
+        "websiteURL": "https://laundrylens.app/",
+        "bio": "Apple-platform developer based in Barcelona. His work brings camera recognition to everyday tasks, and he shares Swift code with the developer community.",
+        "portraitPath": "/portraits/alan-pegoli.jpg",
+        "socials": [
+          {
+            "label": "Twitter",
+            "url": "https://x.com/AlanPegoli"
+          },
+          {
+            "label": "GitHub",
+            "url": "https://github.com/AlanPegoli"
+          }
+        ]
+      }
+    ]
   }
 ]

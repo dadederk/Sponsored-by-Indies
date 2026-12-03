@@ -277,5 +277,14 @@
     "iconPath": "/app-icons/art-of-flora.png",
     "description": "Unwind with vintage botanical art, piecing together illustrations or rebuilding texts about the plants they show. Explore picture and word puzzles with VoiceOver, simplified text and adjustable color schemes.",
     "showcaseDescription": "Unwind with vintage botanical art, piecing together illustrations or rebuilding texts about the plants they show. Explore picture and word puzzles with VoiceOver, simplified text and adjustable color schemes."
+  },
+  {
+    "id": "laundry-lens",
+    "indieID": "alan-pegoli",
+    "name": "Laundry Lens",
+    "websiteURL": "https://laundrylens.app/",
+    "iconPath": "/app-icons/laundry-lens.png",
+    "description": "Scan clothing care labels and understand every symbol. Keep your clothes in wardrobes and plan your washes on iPhone and iPad, in 13 languages.",
+    "showcaseDescription": "Scan clothing care labels and understand every symbol. Keep your clothes in wardrobes and plan your washes on iPhone and iPad, in 13 languages."
   }
 ]

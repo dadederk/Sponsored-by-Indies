@@ -144,11 +144,13 @@ test('offer dialogs have a name, contain keyboard focus and restore it on Escape
     const option = options.nth(index);
     await expect(option).toContainText(offers[index].benefit);
     if (offers[index].savingEstimate) {
-      await expect(option).toContainText('Estimated price:');
+      const sourceFormat = offers[index].savingEstimate.sourceFormat ?? 'appStore';
+      await expect(option).toContainText(sourceFormat === 'appStore' ? 'Estimated US App Store price:' : 'Estimated US price:');
       await expect(option).toContainText('Regular US price:');
       await expect(option.getByRole('link')).toHaveAttribute('href', offers[index].savingEstimate.sourceURL);
     }
   }
+  await expect(dialog.getByText('Local prices may vary.', { exact: true })).toHaveCount(1);
   const close = dialog.getByRole('button', { name: 'Close', exact: true });
   await close.press('Shift+Tab');
   // macOS WebKit may require Option to include links in keyboard navigation.

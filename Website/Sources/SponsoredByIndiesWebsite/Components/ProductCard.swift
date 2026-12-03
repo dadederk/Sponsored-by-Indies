@@ -111,7 +111,8 @@ extension Components {
                     Text(escaped(offer.benefit)).fontWeight(.semibold).margin(.bottom, 0)
                     if let estimate = offer.savingEstimate {
                         Text {
-                            Span("Estimated price: ")
+                            Span((estimate.sourceFormat ?? .appStore) == .appStore
+                                 ? "Estimated US App Store price: " : "Estimated US price: ")
                             Span(escaped(estimate.offerPriceLabel)).fontWeight(.semibold)
                             Span(" · Save " + escaped(estimate.amountUSD.usdLabel) + " (\(estimate.discountPercent)%).")
                         }.margin(.bottom, 0)
@@ -133,6 +134,7 @@ extension Components {
                     }
                 }.margin(.bottom, .small)
             }.aria(.label, "Offer options").margin(.bottom, .small)
+            Text("Local prices may vary.").margin(.bottom, .small)
             // Shared redemption instructions only need to appear once per app.
             if let sharedInstructions {
                 Text {

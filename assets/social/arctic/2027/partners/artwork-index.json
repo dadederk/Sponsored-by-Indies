@@ -126,6 +126,16 @@
     },
     {
       "images" : {
+        "cross" : "arctic-2027-laundry-lens-cross.png"
+      },
+      "kind" : "projects",
+      "partnerID" : "laundry-lens",
+      "projectIDs" : [
+        "laundry-lens"
+      ]
+    },
+    {
+      "images" : {
         "cross" : "arctic-2027-lookup-cross.png"
       },
       "kind" : "projects",
