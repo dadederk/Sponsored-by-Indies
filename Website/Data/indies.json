@@ -652,5 +652,31 @@
         ]
       }
     ]
+  },
+  {
+    "id": "gernot-poetsch",
+    "name": "Gernot Poetsch",
+    "initials": "GP",
+    "company": "nxtbgthng GmbH",
+    "websiteURL": "https://nxtbgthng.com/",
+    "socials": [],
+    "people": [
+      {
+        "name": "Gernot Poetsch",
+        "websiteURL": "https://poetsch.org/",
+        "bio": "Independent Apple-platform developer and founder of nxtbgthng in Berlin. He designs and builds apps, supports their users, and helps other teams with architecture and product development.",
+        "portraitPath": "/portraits/gernot-poetsch.jpg",
+        "socials": [
+          {
+            "label": "Bluesky",
+            "url": "https://bsky.app/profile/nxtbgthng.com"
+          },
+          {
+            "label": "Twitter",
+            "url": "https://x.com/nxtbgthng"
+          }
+        ]
+      }
+    ]
   }
 ]

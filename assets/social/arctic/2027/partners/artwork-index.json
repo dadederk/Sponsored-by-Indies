@@ -264,6 +264,16 @@
       "projectIDs" : [
         "xarra"
       ]
+    },
+    {
+      "images" : {
+        "cross" : "arctic-2027-you-get-a-code-cross.png"
+      },
+      "kind" : "projects",
+      "partnerID" : "you-get-a-code",
+      "projectIDs" : [
+        "you-get-a-code"
+      ]
     }
   ],
   "width" : 1800

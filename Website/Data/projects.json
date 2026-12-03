@@ -286,5 +286,14 @@
     "iconPath": "/app-icons/laundry-lens.png",
     "description": "Scan clothing care labels and understand every symbol. Keep your clothes in wardrobes and plan your washes on iPhone and iPad, in 13 languages.",
     "showcaseDescription": "Scan clothing care labels and understand every symbol. Keep your clothes in wardrobes and plan your washes on iPhone and iPad, in 13 languages."
+  },
+  {
+    "id": "you-get-a-code",
+    "indieID": "gernot-poetsch",
+    "name": "You Get A Code!",
+    "websiteURL": "https://nxtbgthng.com/you-get-a-code/",
+    "iconPath": "/app-icons/you-get-a-code.png",
+    "description": "Hand out App Store offer codes and TestFlight links from iPhone, iPad or Mac. Connect to App Store Connect, track which codes you have shared, and keep everything in sync through iCloud.",
+    "showcaseDescription": "Hand out App Store offer codes and TestFlight links from iPhone, iPad or Mac. Connect to App Store Connect, track which codes you have shared, and keep everything in sync through iCloud."
   }
 ]
