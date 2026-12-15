@@ -678,5 +678,31 @@
         ]
       }
     ]
+  },
+  {
+    "id": "daniel-steinberg",
+    "name": "Daniel Steinberg",
+    "company": "Dim Sum Thinking",
+    "websiteURL": "https://dimsumthinking.com/",
+    "initials": "DS",
+    "socials": [],
+    "people": [
+      {
+        "name": "Daniel Steinberg",
+        "websiteURL": "https://dimsumthinking.com/Info/",
+        "bio": "Author, trainer and developer at Dim Sum Thinking. He teaches Swift and SwiftUI through focused books, workshops and stories, and enjoys cooking and baking bread.",
+        "portraitPath": "/portraits/daniel-steinberg.png",
+        "socials": [
+          {
+            "label": "Mastodon",
+            "url": "https://mastodon.social/@dimsumthinking"
+          },
+          {
+            "label": "Twitter",
+            "url": "https://x.com/dimsumthinking"
+          }
+        ]
+      }
+    ]
   }
 ]

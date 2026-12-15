@@ -295,5 +295,14 @@
     "iconPath": "/app-icons/you-get-a-code.png",
     "description": "Hand out App Store offer codes and TestFlight links from iPhone, iPad or Mac. Connect to App Store Connect, track which codes you have shared, and keep everything in sync through iCloud.",
     "showcaseDescription": "Hand out App Store offer codes and TestFlight links from iPhone, iPad or Mac. Connect to App Store Connect, track which codes you have shared, and keep everything in sync through iCloud."
+  },
+  {
+    "id": "editorscut-mysteries",
+    "indieID": "daniel-steinberg",
+    "name": "Edges & Swiftly Mysteries",
+    "websiteURL": "https://editorscut.com/Books/",
+    "iconPath": "/app-icons/editorscut-mysteries.png",
+    "description": "Learn App Intents, Swift Testing, macros, SwiftUI data flow and concurrency through five focused technical mysteries. Follow practical examples that introduce one topic at a time.",
+    "showcaseDescription": "Learn App Intents, Swift Testing, macros, SwiftUI data flow and concurrency through five focused technical mysteries. Follow practical examples that introduce one topic at a time."
   }
 ]

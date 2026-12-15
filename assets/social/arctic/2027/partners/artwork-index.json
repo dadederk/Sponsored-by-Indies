@@ -86,6 +86,16 @@
     },
     {
       "images" : {
+        "cross" : "arctic-2027-editorscut-mysteries-cross.png"
+      },
+      "kind" : "projects",
+      "partnerID" : "editorscut-mysteries",
+      "projectIDs" : [
+        "editorscut-mysteries"
+      ]
+    },
+    {
+      "images" : {
         "cross" : "arctic-2027-helm-cross.png"
       },
       "kind" : "projects",

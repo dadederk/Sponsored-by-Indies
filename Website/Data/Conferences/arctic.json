@@ -58,7 +58,8 @@
           "arctic-2027-app-icon-books-hardcover",
           "arctic-2027-lake-yearly",
           "arctic-2027-laundry-lens-lifetime",
-          "arctic-2027-you-get-a-code-free"
+          "arctic-2027-you-get-a-code-free",
+          "arctic-2027-editorscut-mysteries"
         ]
       },
       "bundleNote": "We’re working on expanding the bundle and its value.",
@@ -242,6 +243,17 @@
       "editionID": "arctic-2027",
       "indieID": "gernot-poetsch",
       "connection": "Attendee ARCtic 2027",
+      "publicationApproved": true
+    },
+    {
+      "editionID": "arctic-2027",
+      "indieID": "daniel-steinberg",
+      "connection": "Speaker ARCtic 2025 & 2027",
+      "quote": "I’m going to love this conference.",
+      "quoteAttribution": {
+        "name": "Daniel Steinberg",
+        "sourceURL": "https://mastodon.social/@dimsumthinking/117638253916233526"
+      },
       "publicationApproved": true
     }
   ],
@@ -1077,6 +1089,32 @@
       "editionID": "arctic-2027",
       "projectID": "you-get-a-code",
       "publicationApproved": true
+    },
+    {
+      "id": "arctic-2027-editorscut-mysteries",
+      "editionID": "arctic-2027",
+      "projectID": "editorscut-mysteries",
+      "benefit": "50% off any book in the series",
+      "terms": "PDF and EPUB editions. The estimate counts one book.",
+      "redemptionInstructions": "Not open yet. Links and instructions will be shared through ARCtic. Deadline: 28 February 2027 at 21:49 UTC.",
+      "publicationApproved": true,
+      "savingEstimate": {
+        "regularPriceUSD": 30,
+        "discountPercent": 50,
+        "plan": "The Puzzle of the Perfectly Paved Path",
+        "period": "oneTime",
+        "discountedPeriods": 1,
+        "currency": "USD",
+        "storefront": "US",
+        "observedPricesUSD": [
+          30
+        ],
+        "review": "unambiguous",
+        "verifiedOn": "2026-12-15",
+        "sourceURL": "https://editorscut.gumroad.com/l/intents",
+        "sourceFormat": "schemaOrg",
+        "sourceProductName": "The Puzzle of the Perfectly Paved Path"
+      }
     }
   ]
 }
