@@ -149,6 +149,8 @@ Browser checks use Chromium and WebKit at desktop and narrow mobile widths. They
 
 Generated pages go into `Website/Build` and `Website/BuildPublic`. GitHub runs these checks automatically and publishes the website when changes reach `main`, the project’s main branch. It also rebuilds daily at 05:37 UTC to refresh date-dependent pages, and checks live prices and approaching evidence expiry independently. Failed publication leaves the last deployed website intact. Check scheduled runs in GitHub Actions; scheduling can be delayed, and GitHub may disable schedules in inactive repositories.
 
+Publishing builds use GitHub’s `macos-15-intel` runner with Xcode 26.3. If GitHub cancels a build while it waits for a runner, start a new **Publish website** run from `main` and select `macos-15` to use the Apple Silicon pool.
+
 By Indies outputs go into `Website/BuildIndies` and `Website/BuildIndiesPublic`, with their own canonical URLs, sitemap and sharing artwork. CI saves the public showcase as the `by-indies-public` artifact. Both publications must pass the build checks before either publishing job runs.
 
 Generated artwork uses the same folder structure in every site build and in the repository’s ready-to-share exports:
