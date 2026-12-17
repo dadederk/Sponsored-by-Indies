@@ -45,6 +45,16 @@
     },
     {
       "images" : {
+        "cross" : "ioskonf-2027-editorscut-mysteries-cross.png"
+      },
+      "kind" : "projects",
+      "partnerID" : "editorscut-mysteries",
+      "projectIDs" : [
+        "editorscut-mysteries"
+      ]
+    },
+    {
+      "images" : {
         "cross" : "ioskonf-2027-maxine-cross.png"
       },
       "kind" : "projects",

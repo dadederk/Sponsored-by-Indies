@@ -51,7 +51,8 @@
           "ioskonf-2027-maxine",
           "ioskonf-2027-pocketshelf-lifetime",
           "ioskonf-2027-the-shed-yearly",
-          "ioskonf-2027-art-of-flora-puzzle-bundle"
+          "ioskonf-2027-art-of-flora-puzzle-bundle",
+          "ioskonf-2027-editorscut-mysteries"
         ]
       },
       "bundleNote": "We’re working on expanding the bundle and its value."
@@ -123,6 +124,17 @@
       "quoteAttribution": {
         "name": "Klemens",
         "sourceURL": "https://mastodon.social/@klemensstrasser/116611498442017974"
+      },
+      "publicationApproved": true
+    },
+    {
+      "editionID": "ioskonf-2027",
+      "indieID": "daniel-steinberg",
+      "connection": "Speaker iOSKonf 2024 & 2025",
+      "quote": "A first-class conference with diverse speakers and topics.",
+      "quoteAttribution": {
+        "name": "Daniel Steinberg",
+        "sourceURL": "https://www.ioskonf.mk/archive/2026"
       },
       "publicationApproved": true
     }
@@ -425,6 +437,32 @@
         "review": "unambiguous",
         "verifiedOn": "2026-11-28",
         "sourceURL": "https://apps.apple.com/us/app/art-of-flora-cozy-jigsaw/id6743834964"
+      }
+    },
+    {
+      "id": "ioskonf-2027-editorscut-mysteries",
+      "editionID": "ioskonf-2027",
+      "projectID": "editorscut-mysteries",
+      "benefit": "50% off any book in the series",
+      "terms": "PDF and EPUB editions. The estimate counts one book.",
+      "redemptionInstructions": "Not open yet. Instructions, eligibility and deadline will be shared through iOSKonf.",
+      "publicationApproved": true,
+      "savingEstimate": {
+        "regularPriceUSD": 30,
+        "discountPercent": 50,
+        "plan": "The Puzzle of the Perfectly Paved Path",
+        "period": "oneTime",
+        "discountedPeriods": 1,
+        "currency": "USD",
+        "storefront": "US",
+        "observedPricesUSD": [
+          30
+        ],
+        "review": "unambiguous",
+        "verifiedOn": "2026-12-15",
+        "sourceURL": "https://editorscut.gumroad.com/l/intents",
+        "sourceFormat": "schemaOrg",
+        "sourceProductName": "The Puzzle of the Perfectly Paved Path"
       }
     }
   ]
