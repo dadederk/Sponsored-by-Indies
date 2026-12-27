@@ -56,7 +56,7 @@ extension PublishingTests {
 private struct FormOptionsSite: Site {
     let url: URL
     var name = "Form option checks"
-    var layout = MarketingLayout(preview: true)
+    var layout = EmptyLayout()
     var feedConfiguration: FeedConfiguration? = nil
     var builtInIconsEnabled: BootstrapOptions = .none
     var homePage: MarketingPage {

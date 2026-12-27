@@ -37,16 +37,8 @@ struct IndiesSite: Site {
         let preparedSource = sourceDirectory.appending(path: ".build/image-source-\(UUID().uuidString)")
         try files.createDirectory(at: preparedSource, withIntermediateDirectories: true)
         defer { try? files.removeItem(at: preparedSource) }
-        for folder in ["Assets", "Content", "Includes", "Fonts"] {
-            let original = sourceDirectory.appending(path: folder)
-            if files.fileExists(atPath: original.path) {
-                try files.copyItem(at: original, to: preparedSource.appending(path: folder))
-            }
-        }
-        // Ignite discovers image variants in its source tree while rendering.
-        try ImageOptimization.prepare(in: preparedSource.appending(path: "Assets"))
+        try Self.prepareSource(from: sourceDirectory, at: preparedSource)
         try await publish(sourceDirectory: preparedSource, buildDirectory: buildDirectory)
-        try DesignTokens.install(in: buildDirectory)
         try await SocialPreview.install(in: buildDirectory, identity: identity,
                                        bundles: pages.compactMap(\.bundleArtwork))
         try ImageOptimization.compressPNGs(in: buildDirectory,
@@ -56,6 +48,21 @@ struct IndiesSite: Site {
         if !preview && identity == .showcase {
             try ShowcasePublication.install(in: buildDirectory, url: url)
         }
+    }
+
+    /// Ignite looks for image variants while rendering, so the logo and card
+    /// images must already be at their published paths in the staged assets.
+    static func prepareSource(from sourceDirectory: URL, at preparedSource: URL) throws {
+        let files = FileManager.default
+        for folder in ["Assets", "Content", "Includes", "Fonts"] {
+            let original = sourceDirectory.appending(path: folder)
+            if files.fileExists(atPath: original.path) {
+                try files.copyItem(at: original, to: preparedSource.appending(path: folder))
+            }
+        }
+        let assets = preparedSource.appending(path: "Assets")
+        try DesignTokens.install(in: assets)
+        try ImageOptimization.prepare(in: assets)
     }
 
     var staticPages: [any StaticPage] {

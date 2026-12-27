@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { readFile, readdir } from 'node:fs/promises';
+import { expectCardRows } from '../Support/card-layout.mjs';
 
 // Follow an approved edition from the catalogue, so adding conferences needs no test rewrite.
 const data = new URL('../../Data/Conferences/', import.meta.url);
@@ -355,25 +356,12 @@ test('bundle maker credits align across rows with different quotes', async ({ pa
   await page.goto(bundlePath);
   await page.evaluate(() => document.fonts.ready);
   const cards = page.locator('.product-grid .product-card');
-  const count = await cards.count();
-  expect(count).toBeGreaterThan(1);
   for (const [width, standardColumns] of [[1280, 2], [1440, 3]]) {
     await page.setViewportSize({width, height:900});
     for (const scale of ['100%', '200%']) {
       const columns = scale === '200%' ? 1 : standardColumns;
       await page.addStyleTag({content:`html { font-size: ${scale} !important; }`});
-      for (let index=0; index<count; index+=columns) {
-        const first = cards.nth(index);
-        const firstCredit = await first.locator('.product-card-footer > p').first().boundingBox();
-        const firstBox = await first.boundingBox();
-        for (let offset=1; offset<columns && index+offset<count; offset++) {
-          const other = cards.nth(index+offset);
-          const credit = await other.locator('.product-card-footer > p').first().boundingBox();
-          const box = await other.boundingBox();
-          expect(Math.abs(firstCredit.y-credit.y), `maker credits in row ${index/columns+1} at ${width}px/${scale}`).toBeLessThan(1);
-          expect(Math.abs(firstBox.height-box.height)).toBeLessThan(1);
-        }
-      }
+      await expectCardRows(cards, columns, ['.product-card-footer > p'], `${width}px/${scale}`);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     }
   }
@@ -383,11 +371,7 @@ test('bundle maker credits align across rows with different quotes', async ({ pa
   await quotedCard.locator('blockquote').evaluate(quote => quote.remove());
   const withoutQuote = await quotedCard.boundingBox();
   expect(withoutQuote.height).toBeLessThan(withQuote.height);
-  for (let index=0; index+1<count; index++) {
-    const a = await cards.nth(index).boundingBox();
-    const b = await cards.nth(index+1).boundingBox();
-    expect(b.y).toBeGreaterThanOrEqual(a.y+a.height);
-  }
+  await expectCardRows(cards, 1, [], '320px');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 

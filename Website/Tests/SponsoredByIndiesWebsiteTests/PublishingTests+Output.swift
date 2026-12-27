@@ -5,6 +5,22 @@ import Testing
 @testable import SponsoredByIndiesWebsite
 
 extension PublishingTests {
+    @Test func headerLogoIsAvailableBeforeIgniteRenders() throws {
+        let files = FileManager.default
+        let staging = files.temporaryDirectory.appending(path: UUID().uuidString)
+        try files.createDirectory(at: staging, withIntermediateDirectories: true)
+        defer { try? files.removeItem(at: staging) }
+
+        let original = source.appending(path: "Assets/logo.svg")
+        let template = try String(contentsOf: original, encoding: .utf8)
+        try IndiesSite.prepareSource(from: source, at: staging)
+
+        let logo = staging.appending(path: "Assets").appending(path: ArtworkPaths.mark)
+        let staged = try String(contentsOf: logo, encoding: .utf8)
+        #expect(staged == (try DesignTokens.renderSVG(template)))
+        #expect(try String(contentsOf: original, encoding: .utf8) == template)
+    }
+
     @Test(arguments: [true, false])
     func populatedPagesRespectApprovalAndEditionBoundaries(preview: Bool) async throws {
         var catalog = CatalogFixture.make()

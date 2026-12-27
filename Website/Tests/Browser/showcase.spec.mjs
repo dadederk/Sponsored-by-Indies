@@ -1,5 +1,6 @@
 import {test, expect} from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import {expectCardRows} from '../Support/card-layout.mjs';
 
 const showcase = 'http://127.0.0.1:4174';
 test.beforeEach(async ({page}) => {
@@ -13,41 +14,18 @@ for (const path of [showcase, '/by-indies-preview/']) {
     await page.goto(path);
     await page.evaluate(() => document.fonts.ready);
     const cards = page.locator('.showcase-card');
-    const count = await cards.count();
-    expect(count).toBeGreaterThan(1);
+    const sections = ['.product-card-header', ':scope > p', '.showcase-builders', '.showcase-contributions'];
     for (const [width, standardColumns] of [[1280, 2], [1440, 3]]) {
       await page.setViewportSize({width, height:900});
       for (const scale of ['100%', '200%']) {
         await page.addStyleTag({content:`html { font-size: ${scale} !important; }`});
         const columns = scale === '200%' ? 1 : standardColumns;
-        for (let index=0; index<count; index+=columns) {
-          const first = cards.nth(index);
-          const firstBox = await first.boundingBox();
-          for (let offset=1; offset<columns && index+offset<count; offset++) {
-            const other = cards.nth(index+offset);
-            const box = await other.boundingBox();
-            expect(box.x).toBeGreaterThanOrEqual(firstBox.x + firstBox.width);
-            expect(Math.abs(firstBox.height-box.height)).toBeLessThan(1);
-            for (const section of ['.product-card-header', ':scope > p', '.showcase-builders', '.showcase-contributions']) {
-              const a = await first.locator(section).boundingBox();
-              const b = await other.locator(section).boundingBox();
-              expect(Math.abs(a.y-b.y), `${section} at ${width}px/${scale}`).toBeLessThan(1);
-            }
-          }
-          if (index+columns<count) {
-            const nextRow = await cards.nth(index+columns).boundingBox();
-            expect(nextRow.y).toBeGreaterThanOrEqual(firstBox.y+firstBox.height);
-          }
-        }
+        await expectCardRows(cards, columns, sections, `${width}px/${scale}`);
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
       }
     }
     await page.setViewportSize({width:320, height:800});
-    for (let index=0; index+1<count; index++) {
-      const a = await cards.nth(index).boundingBox();
-      const b = await cards.nth(index+1).boundingBox();
-      expect(b.y).toBeGreaterThanOrEqual(a.y+a.height);
-    }
+    await expectCardRows(cards, 1, [], '320px');
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   });
 
