@@ -186,6 +186,16 @@
     },
     {
       "images" : {
+        "cross" : "arctic-2027-nutrismart-cross.png"
+      },
+      "kind" : "projects",
+      "partnerID" : "nutrismart",
+      "projectIDs" : [
+        "nutrismart"
+      ]
+    },
+    {
+      "images" : {
         "cross" : "arctic-2027-passable-cross.png"
       },
       "kind" : "projects",

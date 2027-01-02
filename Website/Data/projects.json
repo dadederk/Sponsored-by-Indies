@@ -304,5 +304,14 @@
     "iconPath": "/app-icons/editorscut-mysteries.png",
     "description": "Learn App Intents, Swift Testing, macros, SwiftUI data flow and concurrency through five focused technical mysteries. Follow practical examples that introduce one topic at a time.",
     "showcaseDescription": "Learn App Intents, Swift Testing, macros, SwiftUI data flow and concurrency through five focused technical mysteries. Follow practical examples that introduce one topic at a time."
+  },
+  {
+    "id": "nutrismart",
+    "indieID": "sergey-petrachkov",
+    "name": "NutriSmart",
+    "websiteURL": "https://apps.apple.com/us/app/nutrismart-macros-tracker/id6757466823",
+    "iconPath": "/app-icons/nutrismart.png",
+    "description": "Describe your lunch or snap a photo to estimate calories and macros. Adjust the portions before you log it, then see how your week adds up.",
+    "showcaseDescription": "Log a meal in your own words or take a photo. NutriSmart estimates calories, protein, carbs and fat. Save favourite meals, explore weekly trends and sync with Apple Health."
   }
 ]

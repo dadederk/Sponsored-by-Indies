@@ -704,5 +704,33 @@
         ]
       }
     ]
+  },
+  {
+    "id": "sergey-petrachkov",
+    "name": "Sergey Petrachkov",
+    "initials": "SP",
+    "socials": [],
+    "people": [
+      {
+        "name": "Sergey Petrachkov",
+        "websiteURL": "https://medium.com/@petrachkovsergey",
+        "bio": "Sergey is an iOS engineer based in Amsterdam. He’s worked on Polarsteps and JuiceFit and writes about Swift macros, concurrency and app development tools.",
+        "portraitPath": "/portraits/sergey-petrachkov.jpg",
+        "socials": [
+          {
+            "label": "Twitter",
+            "url": "https://x.com/serjpetrachkov"
+          },
+          {
+            "label": "GitHub",
+            "url": "https://github.com/SergeyPetrachkov"
+          },
+          {
+            "label": "LinkedIn",
+            "url": "https://www.linkedin.com/in/sergei-petrachkov-7422b678/"
+          }
+        ]
+      }
+    ]
   }
 ]

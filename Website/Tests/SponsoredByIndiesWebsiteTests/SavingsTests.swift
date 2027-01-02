@@ -214,7 +214,7 @@ struct SavingsTests {
         let catalog = try Catalog.load(from: directory)
         let edition = try #require(catalog.editions.first { $0.id == "arctic-2027" })
         let products = catalog.visibleProductContributions(for: edition)
-        #expect(products.map(\.product.productName) == ["Swift & SwiftUI books", "Structured", "Nunch", "The Shed", "AI Fundamentals", "App Icon Design Masterclass", "Passable", "The App Icon Books", "Dee: Muay Thai Coach", "Helm", "PocketShelf", "Whio", "Kickstart", "RocketSim for Xcode", "RocketTrace for Xcode", "Xarra!", "Lake Coloring", "SwiftData Architecture", "SwiftUI Architecture", "IconSwapper", "Edges & Swiftly Mysteries", "Laundry Lens", "Movie Buzz", "LookUp", "You Get A Code!", "Coca", "RetroRapid!", "Developing Inclusive Mobile Apps", "Tasks"])
+        #expect(products.map(\.product.productName) == ["Swift & SwiftUI books", "Structured", "Nunch", "The Shed", "AI Fundamentals", "App Icon Design Masterclass", "Passable", "The App Icon Books", "Dee: Muay Thai Coach", "Helm", "PocketShelf", "Whio", "Kickstart", "RocketSim for Xcode", "RocketTrace for Xcode", "Xarra!", "Lake Coloring", "SwiftData Architecture", "SwiftUI Architecture", "IconSwapper", "Edges & Swiftly Mysteries", "Laundry Lens", "Movie Buzz", "LookUp", "You Get A Code!", "Coca", "RetroRapid!", "Developing Inclusive Mobile Apps", "NutriSmart", "Tasks"])
         let value = try #require(catalog.bundleValue(for: edition))
         #expect(value.totalUSD == products.reduce(0) { $0 + ($1.maximumSavingUSD ?? 0) })
         #expect(value.totalUSD == Decimal(string: "743.37"))
@@ -271,6 +271,18 @@ struct SavingsTests {
         for project in catalog.projects.filter({ $0.indieID == "michael-flarup" }) {
             #expect(catalog.contributingEditions(for: project).map(\.id) == ["arctic-2027"])
         }
+        let nutrition = try #require(products.first { $0.product.projectID == "nutrismart" })
+        let month = try #require(nutrition.offers.first)
+        #expect(nutrition.offers.count == 1)
+        #expect(month.benefit == "1 month of Pro free")
+        #expect(month.terms.contains("without automatic renewal"))
+        #expect(month.terms.contains("500 redemptions"))
+        #expect(month.renewalDescription == nil)
+        #expect(month.redemptionInstructions.contains("14 February 2027"))
+        #expect(!month.redemptionInstructions.contains("apps.apple.com/redeem"))
+        #expect(!value.offers.contains { $0.projectID == "nutrismart" })
+        let nutritionProject = try #require(catalog.projects.first { $0.id == "nutrismart" })
+        #expect(catalog.contributingEditions(for: nutritionProject).map(\.id) == ["arctic-2027"])
         let tasks = try #require(products.first { $0.product.projectID == "tasks" })
         let tasksOffer = try #require(tasks.offers.first)
         // Keep the approved free year while the applicable US annual plan is unresolved.

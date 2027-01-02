@@ -255,6 +255,12 @@
         "sourceURL": "https://mastodon.social/@dimsumthinking/117638253916233526"
       },
       "publicationApproved": true
+    },
+    {
+      "editionID": "arctic-2027",
+      "indieID": "sergey-petrachkov",
+      "connection": "Attendee ARCtic 2027",
+      "publicationApproved": true
     }
   ],
   "offers": [
@@ -1115,6 +1121,15 @@
         "sourceFormat": "schemaOrg",
         "sourceProductName": "The Puzzle of the Perfectly Paved Path"
       }
+    },
+    {
+      "id": "arctic-2027-nutrismart-pro-monthly",
+      "editionID": "arctic-2027",
+      "projectID": "nutrismart",
+      "benefit": "1 month of Pro free",
+      "terms": "Pro access ends after one month without automatic renewal. Limited to 500 redemptions.",
+      "redemptionInstructions": "Not open yet. ARCtic ticket holders will receive the App Store redemption link and eligibility details. The code expires on 14 February 2027.",
+      "publicationApproved": true
     }
   ]
 }
